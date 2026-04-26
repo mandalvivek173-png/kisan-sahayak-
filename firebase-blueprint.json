@@ -1,0 +1,23 @@
+{
+  "entities": {
+    "Message": {
+      "title": "Community Message",
+      "description": "A message posted by a farmer in the community chat.",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string", "description": "The content of the message." },
+        "authorId": { "type": "string", "description": "The UID of the farmer who sent the message." },
+        "authorName": { "type": "string", "description": "The display name of the farmer." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of when the message was sent." },
+        "district": { "type": "string", "description": "District of the farmer (optional context)." }
+      },
+      "required": ["text", "authorId", "authorName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "community_messages": {
+      "schema": "Message",
+      "description": "A global collection for all farmer community discussions."
+    }
+  }
+}
